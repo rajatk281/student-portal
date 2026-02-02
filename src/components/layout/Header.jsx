@@ -1,8 +1,15 @@
 import React from 'react'
 
-const Header = () => {
+const Header = ({toggle}) => {
   return (
-    <div>Header</div>
+    <div>
+      <button onClick={toggle}>
+        Toggle
+      </button>
+      <div>
+        Header
+      </div>
+    </div>
   )
 }
 

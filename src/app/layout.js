@@ -1,8 +1,12 @@
+
+'use client'
+
 import { Poppins } from "next/font/google";
 import "./globals.css";
 import Sidebar from "@/components/layout/Sidebar";
 import Header from "@/components/layout/Header";
-
+import { useState } from "react";
+import metad from "@/components/Metadata";
 
 const poppins = Poppins({
   subsets: ["latin"],
@@ -10,24 +14,24 @@ const poppins = Poppins({
   variable: "--font-sans",
 });
 
+const metadata = metad()
 
-export const metadata = {
-  title: "Student Portal",
-  description: "Complete solution for students as well as mentors",
-};
 
 export default function StudentPortalLayout({ children }) {
+  
+  const [isSidebarOpen, setIsSidebarOpen] = useState(true)
+  
   return (
     <html lang="en">
-      <body className={`${poppins.variable} font-sans antialiased `}>
-        <div className='border z-10 bg-blue-300 w-full fixed flex justify-center h-[10%] items-center top-0' >
-          <Header />
+      <body className={`${poppins.variable} font-sans antialiased overflow-hidden`}>
+          <div className={`border z-30 bg-blue-300 fixed flex justify-center h-[10%] right-0 items-center top-0 ${ isSidebarOpen? 'w-[40%] md:w-[80%]' : ' w-full'}`} >
+          <Header toggle={()=>setIsSidebarOpen(!isSidebarOpen)} />
         </div>
         <div className="">
-          <aside  className='border z-20 bg-green-400 min-h-screen w-[20%] fixed top-0 flex justify-center items-center'>
-            <Sidebar />
+          <aside className=''>
+            <Sidebar isOpen={isSidebarOpen} />
           </aside>
-          <main className='overflow-y-auto ml-[20%] mt-[4.5%] z-0 bg-red-800 min-h-screen relative'>
+          <main className={`overflow-hidden mt-[4.5%] z-0 bg-red-400 h-screen flex-1 justify-center items-center ${isSidebarOpen? "ml-[20%]":'ml-0'}`}>
             {children}
           </main>
         </div>
